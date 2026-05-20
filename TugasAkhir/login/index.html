@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Matchology</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cont">
+        <div class="form sign-in">
+            <form id="loginForm">
+                <h2>Welcome</h2>
+                <label>
+                    <span>Username</span>
+                    <input type="text" id="username" required />
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" id="password" required />
+                </label>
+                <div id="alertBox" class="alert" style="display:none; color: red; text-align: center; margin-bottom: 10px;"></div>
+                <button type="submit" class="submit">Sign In</button>
+            </form>
+        </div>
+        <div class="sub-cont">
+            <div class="img">
+                <div class="img__text m--up">
+                    <h3>Don't have an account? Please Sign up!</h3>
+                </div>
+                <div class="img__text m--in">
+                    <h3>If you already have an account, just sign in.</h3>
+                </div>
+                <div class="img__btn">
+                    <span class="m--up">Sign Up</span>
+                    <span class="m--in">Sign In</span>
+                </div>
+            </div>
+            <div class="form sign-up">
+                <form id="registerForm">
+                    <h2>Create your Account</h2>
+                    <label>
+                        <span>Username</span>
+                        <input type="text" id="reg_username" required />
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="reg_email" required />
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="reg_password" required />
+                    </label>
+                    <p id="message" style="text-align: center; color: green;"></p>
+                    <button type="submit" class="submit">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/login.js"></script>
+    <script src="js/register.js"></script>
+    <script>
+        document.querySelector('.img__btn').addEventListener('click', function() {
+            document.querySelector('.cont').classList.toggle('s--signup');
+        });
+    </script>
+</body>
+</html>

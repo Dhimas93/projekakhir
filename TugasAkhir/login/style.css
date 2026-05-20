@@ -1,0 +1,277 @@
+@charset "utf-8";
+
+*, *:before, *:after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f0f11; /* Latar belakang gelap agar senada dengan web utama */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+input, button {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Kotak Utama Pembungkus */
+.cont {
+  overflow: hidden;
+  position: relative;
+  width: 900px;
+  height: 550px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+}
+
+.form {
+  position: relative;
+  width: 640px;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+  padding: 50px 30px 0;
+}
+
+/* Desain Form Utama */
+form {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+h2 {
+  width: 100%;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+label {
+  display: block;
+  width: 100%;
+  margin: 25px auto 0;
+  text-align: left;
+}
+
+label span {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding-bottom: 5px;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  text-align: left;
+  color: #333;
+}
+
+.forgot-pass {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  color: #cfcfcf;
+  cursor: pointer;
+}
+
+/* Tombol Submit */
+.submit {
+  display: block;
+  margin: 40px auto 0;
+  width: 260px;
+  height: 45px;
+  border-radius: 30px;
+  background: #d4af7a; /* Warna Aksen Emas Matchology */
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(212, 175, 122, 0.4);
+  transition: background 0.3s ease;
+}
+
+.submit:hover {
+  background: #bc945c;
+}
+
+/* Panel Sisi Kanan (Transisi Animasi) */
+.sub-cont {
+  overflow: hidden;
+  position: absolute;
+  left: 640px;
+  top: 0;
+  width: 900px;
+  height: 100%;
+  padding-left: 260px;
+  background: #fff;
+  transition: transform 0.6s ease-in-out;
+}
+
+.cont.s--signup .sub-cont {
+  transform: translate3d(-640px, 0, 0);
+}
+
+.img {
+  overflow: hidden;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  padding-top: 360px;
+}
+
+.img:before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 900px;
+  height: 100%;
+  background-image: url('ext.jpg'); /* Cari gambar keren dan beri nama ext.jpg */
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease-in-out;
+}
+
+/* Lapisan Gelap di Atas Gambar */
+.img:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.cont.s--signup .img:before {
+  transform: translate3d(640px, 0, 0);
+}
+
+.img__text {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  transition: transform 0.6s ease-in-out;
+}
+
+.img__text h3 {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.img__text.m--up {
+  transform: translateX(0);
+}
+
+.cont.s--signup .img__text.m--up {
+  transform: translateX(520px);
+}
+
+.img__text.m--in {
+  transform: translateX(-520px);
+}
+
+.cont.s--signup .img__text.m--in {
+  transform: translateX(0);
+}
+
+/* Tombol Pengubah Sign In / Sign Up */
+.img__btn {
+  overflow: hidden;
+  position: relative;
+  width: 180px;
+  height: 40px;
+  margin: 10px auto 0;
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 30px;
+  z-index: 2;
+}
+
+.img__btn span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.img__btn span.m--in {
+  transform: translateY(-100%);
+}
+
+.cont.s--signup .img__btn span.m--up {
+  transform: translateY(100%);
+}
+
+.cont.s--signup .img__btn span.m--in {
+  transform: translateY(0);
+}
+
+/* Kontrol Pergeseran Form */
+.sign-in {
+  transition-timing-function: ease-in-out;
+}
+
+.cont.s--signup .sign-in {
+  transition-timing-function: ease-in-out;
+  transform: translate3d(640px, 0, 0);
+}
+
+.sign-up {
+  transform: translate3d(-900px, 0, 0);
+}
+
+.cont.s--signup .sign-up {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Box Pesan Error/Validasi */
+.alert {
+  padding: 10px;
+  background-color: rgba(231, 76, 60, 0.1);
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  border-radius: 5px;
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+#message {
+  font-size: 13px;
+  margin-top: 15px;
+}
